@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08734f">
+<meta name="description" content="إسلامي - القرآن الكريم والأذكار ومواقيت الصلاة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>إسلامي</title>
+<style>
+:root{--green:#08734f;--deep:#064b37;--pale:#eaf6ef;--gold:#d7b66b;--ink:#18352a}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--deep),var(--green));color:white;padding:26px 18px 22px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;color:#e2f2e9}
+nav{display:flex;gap:8px;padding:12px;overflow:auto;position:sticky;top:0;background:#f4f8f5;z-index:3}
+nav button{border:0;border-radius:20px;padding:10px 15px;background:#e1eee6;color:var(--deep);white-space:nowrap;font-weight:700}
+nav button.active{background:var(--green);color:white}
+main{max-width:850px;margin:auto;padding:0 14px 40px}.panel{display:none;background:white;border:1px solid #e3eee7;border-radius:18px;padding:17px;margin:8px 0 15px;box-shadow:0 5px 18px #174b2c0b}.panel.active{display:block}
+h2{margin:0 0 12px;color:var(--deep);font-size:22px}h3{color:var(--green)}
+select,input{width:100%;padding:12px;border:1px solid #cbded1;border-radius:12px;background:white;font:inherit;margin:5px 0 12px}
+button.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:700}
+button.secondary{background:var(--pale);color:var(--deep);border:0;border-radius:12px;padding:10px 14px;font:inherit}
+.ayah{padding:14px 4px;border-bottom:1px solid #edf1ed;font-size:23px;line-height:2.05;text-align:justify}
+.ayah small{color:var(--green);font-size:13px;white-space:nowrap}
+.status{color:#687c70;font-size:14px;min-height:22px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.counter{font-size:48px;font-weight:800;color:var(--green);text-align:center;margin:10px}
+.zikr{padding:14px;background:#f1f8f3;border-radius:13px;margin:9px 0;line-height:1.9}
+.prayer{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #edf1ed}
+footer{text-align:center;color:#718278;padding:20px;font-size:13px}
+@media(min-width:650px){header{padding:32px calc((100% - 820px)/2 + 18px)}}
+</style>
+</head>
+<body>
+<header><h1>إسلامي 🌿</h1><p>رفيقك اليومي للقرآن والذكر والصلاة</p></header>
+<nav aria-label="التنقل">
+<button class="active" data-tab="quran">القرآن</button><button data-tab="audio">استماع القرآن</button>
+<button data-tab="azkar">الأذكار</button><button data-tab="prayer">مواقيت الصلاة</button>
+</nav>
+<main>
+<section id="quran" class="panel active">
+<h2>القرآن الكريم</h2><label for="surah">اختر السورة</label><select id="surah"></select>
+<div id="quranStatus" class="status" role="status">جارٍ تجهيز قائمة السور...</div>
+<div id="verses"></div>
+</section>
+<section id="audio" class="panel">
+<h2>استماع إلى القرآن الكريم</h2>
+<label for="audioSurah">اختر السورة</label><select id="audioSurah"></select>
+<label for="reciter">القارئ</label><select id="reciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.abdulbasit">عبد الباسط عبد الصمد</option></select>
+<button class="primary" id="loadAudio">تحميل تلاوة السورة</button>
+<p class="status" id="audioStatus">اختر السورة ثم اضغط تحميل التلاوة.</p>
+<audio id="player" controls style="width:100%"></audio>
+</section>
+<section id="azkar" class="panel">
+<h2>الأذكار والتسبيح</h2>
+<div class="zikr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+<div class="counter" id="count">0</div>
+<div class="row"><button class="primary" id="tasbih">تسبيح</button><button class="secondary" id="reset">إعادة العداد</button></div>
+<div class="zikr"><b>أذكار قصيرة</b><p>أستغفر الله وأتوب إليه.</p><p>سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.</p><p>اللهم صل وسلم على نبينا محمد.</p></div>
+</section>
+<section id="prayer" class="panel">
+<h2>مواقيت الصلاة</h2>
+<label for="city">المدينة</label><input id="city" value="Riyadh" placeholder="اكتب المدينة بالإنجليزية، مثل Riyadh">
+<button class="primary" id="getPrayer">عرض المواقيت</button>
+<p class="status" id="prayerStatus">المواقيت تُجلب من خدمة خارجية وتتطلب اتصالًا بالإنترنت.</p>
+<div id="times"></div>
+</section>
+</main>
+<footer>إسلامي • يُرجى التحقق من مواقيت الصلاة المحلية قبل الاعتماد عليها</footer>
+<script>
+const names=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+const surah=document.getElementById('surah'), audioSurah=document.getElementById('audioSurah');
+names.forEach((n,i)=>{[surah,audioSurah].forEach(s=>{let o=document.createElement('option');o.value=i+1;o.textContent=`${i+1}. سورة ${n}`;s.appendChild(o)})});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))}));
+const fallback={1:["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الرَّحْمَٰنِ الرَّحِيمِ","مَالِكِ يَوْمِ الدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"]};
+async function loadSurah(){let id=+surah.value;let box=document.getElementById('verses'),st=document.getElementById('quranStatus');box.innerHTML='';st.textContent='جارٍ تحميل السورة...';try{let r=await fetch(`https://api.alquran.cloud/v1/surah/${id}/quran-uthmani`);if(!r.ok)throw Error();let j=await r.json();if(j.code!==200)throw Error();j.data.ayahs.forEach(a=>{let d=document.createElement('div');d.className='ayah';d.textContent=a.text+' ';let sm=document.createElement('small');sm.textContent=`۞ ${a.numberInSurah}`;d.append(sm);box.append(d)});st.textContent=`سورة ${names[id-1]} • ${j.data.numberOfAyahs} آية`;}catch(e){if(fallback[id]){fallback[id].forEach((t,i)=>{let d=document.createElement('div');d.className='ayah';d.textContent=t+' ۞ '+(i+1);box.append(d)});st.textContent='تعذر الاتصال؛ تُعرض الفاتحة المحفوظة داخل التطبيق.';}else st.textContent='تعذر تحميل السورة. تحقق من الإنترنت ثم حاول مجددًا.'}}
+surah.addEventListener('change',loadSurah);loadSurah();
+document.getElementById('loadAudio').onclick=async()=>{let id=audioSurah.value,rec=document.getElementById('reciter').value,st=document.getElementById('audioStatus');st.textContent='جارٍ تجهيز التلاوة...';try{let r=await fetch(`https://api.alquran.cloud/v1/surah/${id}/${rec}`);let j=await r.json();if(j.code!==200)throw Error();let ayahs=j.data.ayahs;let p=document.getElementById('player');let index=0;function next(){if(index>=ayahs.length){st.textContent='انتهت السورة.';return}p.src=ayahs[index++].audio;p.play().catch(()=>{st.textContent='اضغط تشغيل في مشغل الصوت.'})}p.onended=next;st.textContent=`تلاوة سورة ${names[id-1]} جاهزة.`;next()}catch(e){st.textContent='تعذر تحميل التلاوة. تحقق من الاتصال وحاول مجددًا.'}};
+let count=0;document.getElementById('tasbih').onclick=()=>{document.getElementById('count').textContent=++count};document.getElementById('reset').onclick=()=>{count=0;document.getElementById('count').textContent=count};
+document.getElementById('getPrayer').onclick=async()=>{let city=document.getElementById('city').value.trim(),st=document.getElementById('prayerStatus'),box=document.getElementById('times');if(!city)return;st.textContent='جارٍ جلب المواقيت...';box.innerHTML='';try{let r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Saudi%20Arabia&method=4`);let j=await r.json();if(j.code!==200)throw Error();let t=j.data.timings;[['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]].forEach(([n,v])=>{let d=document.createElement('div');d.className='prayer';d.innerHTML=`<b>${n}</b><span>${v}</span>`;box.append(d)});st.textContent=`مواقيت ${city} • ${j.data.date.readable}`}catch(e){st.textContent='تعذر جلب المواقيت. تحقق من اسم المدينة والاتصال.'}};
+if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
